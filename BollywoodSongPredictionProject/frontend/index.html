@@ -1,0 +1,820 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f3ec">
+    <meta
+      name="description"
+      content="Discover Bollywood songs with a similar sound, or find music from your own song tags."
+    >
+    <title>BollywoodRetro — Bollywood Song Discovery</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: #f7f3ec;
+        color: #2c2031;
+        --ink: #2c2031;
+        --muted: #716777;
+        --plum: #432b48;
+        --gold: #c98231;
+        --gold-light: #f1c276;
+        --paper: #fffdf9;
+        --line: #e8dfd3;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        padding: 0 28px 72px;
+        background:
+          radial-gradient(ellipse at 83% 23%, #f0dfc8 0, transparent 27%),
+          linear-gradient(135deg, #fbf8f2 0%, #f6f0e7 56%, #f1e9df 100%);
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      .site-header,
+      main {
+        width: min(1120px, 100%);
+        margin: 0 auto;
+      }
+
+      .site-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 24px 0;
+        border-bottom: 1px solid #e8dfd3;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        color: var(--ink);
+        text-decoration: none;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 42px;
+        height: 42px;
+        place-items: center;
+        border-radius: 14px;
+        background: var(--plum);
+        color: var(--gold-light);
+        font-family: Georgia, serif;
+        font-size: 1.45rem;
+        font-weight: 700;
+      }
+
+      .brand-name {
+        display: grid;
+        gap: 2px;
+        font-size: 0.95rem;
+        font-weight: 750;
+        letter-spacing: 0.015em;
+      }
+
+      .brand-name small {
+        color: var(--muted);
+        font-size: 0.68rem;
+        font-weight: 650;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .header-note {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        color: #665c6b;
+        font-size: 0.84rem;
+      }
+
+      .header-note::before {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #6f8e71;
+        content: "";
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(300px, 0.78fr);
+        align-items: center;
+        gap: clamp(42px, 8vw, 112px);
+        padding: 68px 0 72px;
+      }
+
+      .hero-copy {
+        max-width: 630px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin: 0 0 20px;
+        color: #9c6328;
+        font-size: 0.74rem;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        width: 25px;
+        height: 1px;
+        background: var(--gold);
+        content: "";
+      }
+
+      h1 {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(3rem, 6.2vw, 5.3rem);
+        font-weight: 500;
+        letter-spacing: -0.065em;
+        line-height: 0.99;
+      }
+
+      h1 em {
+        color: #9b6239;
+        font-weight: 500;
+      }
+
+      .intro {
+        max-width: 490px;
+        margin: 22px 0 30px;
+        color: var(--muted);
+        font-size: 1rem;
+        line-height: 1.75;
+      }
+
+      form {
+        display: flex;
+        gap: 8px;
+        padding: 7px;
+        border: 1px solid #e3d8ca;
+        border-radius: 15px;
+        background: var(--paper);
+        box-shadow: 0 12px 30px #4937210d;
+        transition: border-color 160ms ease, box-shadow 160ms ease;
+      }
+
+      form:focus-within {
+        border-color: #c98d4d;
+        box-shadow: 0 0 0 4px #c982311a, 0 12px 30px #4937210d;
+      }
+
+      input {
+        min-width: 0;
+        flex: 1;
+        padding: 13px 14px;
+        border: 0;
+        outline: 0;
+        background: transparent;
+        color: var(--ink);
+        font: inherit;
+      }
+
+      input::placeholder {
+        color: #9a919b;
+      }
+
+      button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 12px 17px;
+        border: 0;
+        border-radius: 10px;
+        background: var(--plum);
+        color: #fffaf1;
+        cursor: pointer;
+        font: inherit;
+        font-size: 0.88rem;
+        font-weight: 700;
+        white-space: nowrap;
+        transition: background 160ms ease, transform 160ms ease;
+      }
+
+      button:hover:not(:disabled) {
+        transform: translateY(-1px);
+        background: #5a3a60;
+      }
+
+      button:focus-visible {
+        outline: 3px solid #d89c55;
+        outline-offset: 3px;
+      }
+
+      button:disabled {
+        cursor: wait;
+        opacity: 0.65;
+      }
+
+      #tag-fallback {
+        margin-top: 16px;
+        padding: 18px;
+        border: 1px solid #e7d8c6;
+        border-radius: 14px;
+        background: #fffaf1;
+      }
+
+      #tag-fallback p {
+        margin: 0 0 13px;
+        color: #655c67;
+        font-size: 0.9rem;
+        line-height: 1.6;
+      }
+
+      #status {
+        min-height: 22px;
+        margin: 13px 4px 0;
+        color: #6d6271;
+        font-size: 0.87rem;
+        line-height: 1.5;
+      }
+
+      #status.error {
+        color: #a23d3d;
+      }
+
+      .hero-art {
+        position: relative;
+        display: grid;
+        min-height: 390px;
+        overflow: hidden;
+        place-items: center;
+        border: 1px solid #6f566d;
+        border-radius: 28px;
+        background:
+          radial-gradient(circle at 75% 22%, #815875 0, transparent 27%),
+          linear-gradient(145deg, #563b59 0%, #38263f 58%, #251d31 100%);
+        box-shadow: 0 28px 70px #44304426;
+      }
+
+      .art-kicker {
+        position: absolute;
+        top: 26px;
+        left: 28px;
+        color: #e8d8c2;
+        font-size: 0.68rem;
+        font-weight: 650;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .record {
+        position: relative;
+        width: min(72%, 268px);
+        aspect-ratio: 1;
+        border: 1px solid #d7b87766;
+        border-radius: 50%;
+        background:
+          radial-gradient(circle, #dcae5d 0 8%, #38263f 8.5% 13%, transparent 13.5%),
+          repeating-radial-gradient(circle, #45374d 0 2px, #2c2334 3px 5px);
+        box-shadow: 0 22px 48px #0e0a1773, inset 0 0 0 15px #ffffff08;
+      }
+
+      .record::before,
+      .record::after {
+        position: absolute;
+        border: 1px solid #e2c48239;
+        border-radius: 50%;
+        content: "";
+        inset: 18%;
+      }
+
+      .record::after {
+        inset: 31%;
+      }
+
+      .record-label {
+        position: absolute;
+        z-index: 1;
+        top: 50%;
+        left: 50%;
+        display: grid;
+        width: 26%;
+        aspect-ratio: 1;
+        place-items: center;
+        border-radius: 50%;
+        background: linear-gradient(145deg, #f3cb7c, #c7863c);
+        color: #3d2c37;
+        font-family: Georgia, serif;
+        font-size: clamp(0.75rem, 1.5vw, 1.05rem);
+        font-weight: 700;
+        transform: translate(-50%, -50%);
+      }
+
+      .art-note {
+        position: absolute;
+        right: 24px;
+        bottom: 24px;
+        left: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 15px 17px;
+        border: 1px solid #ffffff20;
+        border-radius: 14px;
+        background: #ffffff10;
+        color: #f7eee3;
+        backdrop-filter: blur(12px);
+      }
+
+      .art-note small {
+        display: block;
+        margin-bottom: 5px;
+        color: #e5bf7c;
+        font-size: 0.64rem;
+        font-weight: 700;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+
+      .art-note strong {
+        font-family: Georgia, serif;
+        font-size: 1.02rem;
+        font-weight: 500;
+      }
+
+      .art-note span {
+        color: #e8d8c2;
+        font-size: 0.8rem;
+      }
+
+      #results-section {
+        padding: 0 0 40px;
+      }
+
+      #recommendations {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      #results-heading {
+        margin: 0 0 18px;
+        color: var(--ink);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.8rem;
+        font-weight: 500;
+      }
+
+      .song {
+        overflow: hidden;
+        padding: 0 20px 20px;
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        background: #fffdf9d9;
+        box-shadow: 0 8px 25px #49372108;
+      }
+
+      .song-thumbnail {
+        position: relative;
+        display: block;
+        overflow: hidden;
+        aspect-ratio: 16 / 9;
+        margin: 0 -20px 16px;
+        background: #e8dfd3;
+      }
+
+      .song-thumbnail img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 200ms ease;
+      }
+
+      .song-thumbnail.thumbnail-unavailable {
+        display: grid;
+        place-items: center;
+        background:
+          radial-gradient(circle at 75% 20%, #815875 0, transparent 35%),
+          linear-gradient(135deg, #563b59, #251d31);
+      }
+
+      .thumbnail-fallback {
+        position: absolute;
+        right: 0;
+        bottom: 13px;
+        left: 0;
+        display: none;
+        color: #f7eee3;
+        font-size: 0.7rem;
+        font-weight: 650;
+        letter-spacing: 0.1em;
+        text-align: center;
+        text-transform: uppercase;
+      }
+
+      .thumbnail-unavailable .thumbnail-fallback {
+        display: block;
+      }
+
+      .song-thumbnail::after {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        display: grid;
+        width: 44px;
+        height: 44px;
+        place-items: center;
+        padding-left: 3px;
+        border: 1px solid #ffffffa6;
+        border-radius: 50%;
+        background: #2c2031c9;
+        color: #fffdf9;
+        content: "▶";
+        font-size: 0.9rem;
+        transform: translate(-50%, -50%);
+        transition: background 160ms ease, transform 160ms ease;
+      }
+
+      .song-thumbnail:hover img {
+        transform: scale(1.04);
+      }
+
+      .song-thumbnail:hover::after {
+        background: #c98231;
+        transform: translate(-50%, -50%) scale(1.06);
+      }
+
+      .song h3 {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        margin: 0 0 11px;
+        color: var(--ink);
+        font-size: 1rem;
+        line-height: 1.4;
+      }
+
+      .song p {
+        margin: 6px 0 0;
+        color: var(--muted);
+        font-size: 0.84rem;
+        line-height: 1.5;
+      }
+
+      .score {
+        flex: 0 0 auto;
+        padding: 5px 8px;
+        border-radius: 99px;
+        background: #f5ead9;
+        color: #8a5929;
+        font-size: 0.68rem;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      @media (max-width: 800px) {
+        body {
+          padding: 0 22px 50px;
+        }
+
+        .hero {
+          grid-template-columns: minmax(0, 1fr) minmax(260px, 0.78fr);
+          gap: 36px;
+          padding: 54px 0 60px;
+        }
+
+        .hero-art {
+          min-height: 330px;
+        }
+      }
+
+      @media (max-width: 620px) {
+        body {
+          padding: 0 18px 40px;
+        }
+
+        .site-header {
+          padding: 18px 0;
+        }
+
+        .header-note {
+          font-size: 0;
+        }
+
+        .header-note::before {
+          width: 9px;
+          height: 9px;
+        }
+
+        .hero {
+          grid-template-columns: 1fr;
+          gap: 34px;
+          padding: 48px 0;
+        }
+
+        h1 {
+          max-width: 540px;
+          font-size: clamp(3.2rem, 13vw, 5rem);
+        }
+
+        .hero-art {
+          min-height: 290px;
+          border-radius: 22px;
+        }
+
+        .record {
+          width: 205px;
+        }
+
+        #recommendations {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 440px) {
+        .brand-name {
+          font-size: 0.86rem;
+        }
+
+        form {
+          flex-direction: column;
+        }
+
+        button {
+          min-height: 46px;
+        }
+
+        .hero-art {
+          min-height: 270px;
+        }
+
+        .art-note {
+          right: 14px;
+          bottom: 14px;
+          left: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="BollywoodRetro home">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span class="brand-name">BollywoodRetro <small>Bollywood discovery</small></span>
+      </a>
+      <span class="header-note">A Product by Om Satyawan Pathak.</span>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">A little nostalgia, a lot of music</p>
+          <h1 id="hero-title">Find your next <em>favourite</em> song.</h1>
+          <p class="intro">
+            Search a Bollywood song to uncover music with a similar sound.
+            If it is not in the collection, describe it with a few tags.
+          </p>
+
+          <form id="search-form">
+            <input
+              id="song-input"
+              name="song"
+              type="search"
+              placeholder="Try “AA Dekhe jara”"
+              aria-label="Song name"
+              autocomplete="off"
+              required
+            >
+            <button id="submit-button" type="submit">
+              Discover songs <span aria-hidden="true">→</span>
+            </button>
+          </form>
+
+          <section id="tag-fallback" hidden>
+            <p>
+              That song is not in the collection. Enter tags such as its movie,
+              singers, mood, or style to find similar songs.
+            </p>
+            <form id="tags-form">
+              <input
+                id="tags-input"
+                name="song-tags"
+                type="text"
+                placeholder="e.g. romantic, Kishore Kumar, 1980s"
+                aria-label="Song tags"
+                autocomplete="off"
+                required
+              >
+              <button id="tags-button" type="submit">Use these tags</button>
+            </form>
+          </section>
+
+          <p id="status" role="status" aria-live="polite"></p>
+        </div>
+
+        <aside class="hero-art" aria-hidden="true">
+          <span class="art-kicker">Timeless tunes · endless moods</span>
+          <div class="record">
+            <span class="record-label">BollywoodRetro</span>
+          </div>
+          <div class="art-note">
+            <div>
+              <small>Press play on a memory</small>
+              <strong>Some songs stay with you.</strong>
+            </div>
+            <span aria-hidden="true">♫</span>
+          </div>
+        </aside>
+      </section>
+
+      <section id="results-section" aria-labelledby="results-heading" hidden>
+        <h2 id="results-heading">Recommended songs</h2>
+        <div id="recommendations"></div>
+      </section>
+    </main>
+
+    <script>
+      const form = document.querySelector("#search-form");
+      const input = document.querySelector("#song-input");
+      const button = document.querySelector("#submit-button");
+      const tagsForm = document.querySelector("#tags-form");
+      const tagsInput = document.querySelector("#tags-input");
+      const tagsButton = document.querySelector("#tags-button");
+      const tagFallback = document.querySelector("#tag-fallback");
+      const status = document.querySelector("#status");
+      const section = document.querySelector("#results-section");
+      const results = document.querySelector("#recommendations");
+
+      function addDetail(card, label, value) {
+        if (value === null || value === undefined || value === "") return;
+        const detail = document.createElement("p");
+        detail.textContent = `${label}: ${value}`;
+        card.append(detail);
+      }
+
+      function renderRecommendations(songs) {
+        results.replaceChildren();
+
+        for (const song of songs) {
+          const card = document.createElement("article");
+          card.className = "song";
+
+          const thumbnail = createVideoThumbnail(
+            song["Youtube link"],
+            song["Song Title"]
+          );
+          if (thumbnail) card.append(thumbnail);
+
+          const title = document.createElement("h3");
+          title.textContent = song["Song Title"];
+
+          const score = document.createElement("span");
+          score.className = "score";
+          title.append(score);
+          card.append(title);
+          addDetail(card, "Movie", song["Movie"]);
+          addDetail(card, "Year", song["Year of release"]);
+          addDetail(card, "Music director", song["Music director"]);
+          addDetail(card, "Singers", song["Singers"]);
+          results.append(card);
+        }
+
+        section.hidden = songs.length === 0;
+      }
+
+      function createVideoThumbnail(videoUrl, songTitle) {
+        if (!videoUrl) return null;
+
+        let videoId;
+        try {
+          const url = new URL(videoUrl);
+          const youtubeHosts = [
+            "youtube.com",
+            "www.youtube.com",
+            "m.youtube.com",
+            "music.youtube.com",
+            "youtu.be",
+          ];
+          if (url.protocol !== "https:" || !youtubeHosts.includes(url.hostname)) {
+            return null;
+          }
+
+          videoId = url.hostname === "youtu.be"
+            ? url.pathname.split("/").filter(Boolean)[0]
+            : url.searchParams.get("v");
+          if (!videoId) {
+            videoId = url.pathname.match(/^\/(?:embed|shorts|live)\/([\w-]{11})/)?.[1];
+          }
+        } catch {
+          return null;
+        }
+
+        if (!/^[\w-]{11}$/.test(videoId || "")) return null;
+
+        const link = document.createElement("a");
+        link.className = "song-thumbnail";
+        link.href = `https://www.youtube.com/watch?v=${videoId}`;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.setAttribute(
+          "aria-label",
+          `Watch ${songTitle} on YouTube in a new tab`
+        );
+
+        const image = document.createElement("img");
+        image.src = `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
+        image.alt = `YouTube thumbnail for ${songTitle}`;
+        image.loading = "lazy";
+        image.decoding = "async";
+        const fallback = document.createElement("span");
+        fallback.className = "thumbnail-fallback";
+        fallback.textContent = "Video preview unavailable";
+
+        const showFallback = () => {
+          image.remove();
+          link.classList.add("thumbnail-unavailable");
+        };
+        image.addEventListener("error", showFallback, { once: true });
+        image.addEventListener("load", () => {
+          if (image.naturalWidth <= 120) showFallback();
+        }, { once: true });
+        link.append(image, fallback);
+        return link;
+      }
+
+      async function requestRecommendations(song, songTags, submitButton) {
+        submitButton.disabled = true;
+        status.classList.remove("error");
+        status.textContent = "Finding similar songs…";
+        section.hidden = true;
+        results.replaceChildren();
+
+        try {
+          const payload = { song };
+          if (songTags) payload.song_tags = songTags;
+
+          const response = await fetch("/predict", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          const data = await response.json();
+
+          if (response.status === 422 && !songTags) {
+            tagFallback.hidden = false;
+            status.textContent =
+              `“${song}” is not in the dataset. Add descriptive tags to continue.`;
+            tagsInput.focus();
+            return;
+          }
+
+          if (!response.ok) {
+            throw new Error(data.error || "Could not get recommendations.");
+          }
+
+          renderRecommendations(data.prediction);
+          tagFallback.hidden = true;
+          status.textContent = data.prediction.length
+            ? `Songs similar to “${song}”:`
+            : "No recommendations were found.";
+        } catch (error) {
+          status.classList.add("error");
+          status.textContent = error.message || "Unable to reach the recommendation service.";
+        } finally {
+          submitButton.disabled = false;
+        }
+      }
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const song = input.value.trim();
+        if (!song) return;
+
+        tagFallback.hidden = true;
+        tagsInput.value = "";
+        requestRecommendations(song, "", button);
+      });
+
+      tagsForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const songTags = tagsInput.value.trim();
+        if (!songTags) return;
+
+        requestRecommendations(input.value.trim(), songTags, tagsButton);
+      });
+    </script>
+  </body>
+</html>

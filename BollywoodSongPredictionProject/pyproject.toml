@@ -1,0 +1,12 @@
+name = "imdb-movie-review-sentiment" 
+version = "0.1.0" 
+dependencies = [ 
+    "Flask", 
+    "joblib", 
+    "scikit-learn", 
+    "cloudpickle",
+    "pandas"
+] 
+ 
+[tool.vercel] 
+entrypoint = "api.app:app" 
