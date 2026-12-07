@@ -1,12 +1,13 @@
-name = "bollywood_retrosongs_recommendation" 
-version = "0.1.0" 
-dependencies = [ 
-    "Flask", 
-    "joblib", 
-    "scikit-learn", 
+[project]
+name = "bollywood-retrosongs-recommendation"
+version = "0.1.0"
+dependencies = [
+    "Flask",
+    "joblib",
+    "scikit-learn",
     "cloudpickle",
-    "pandas"
-] 
- 
-[tool.vercel] 
-entrypoint = "api.app:app" 
+    "pandas",
+]
+
+[tool.vercel]
+entrypoint = "api.app:app"
