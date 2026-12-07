@@ -1,4 +1,4 @@
-name = "imdb-movie-review-sentiment" 
+name = "bollywood_retrosongs_recommendation" 
 version = "0.1.0" 
 dependencies = [ 
     "Flask", 
