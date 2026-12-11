@@ -1,0 +1,13 @@
+[project]
+name = "amazon-prime-title-recommendation-system"
+version = "0.1.0"
+dependencies =[
+    "Flask",
+    "joblib",
+    "scikit-learn",
+    "cloudpickle",
+    "nltk",
+]
+
+[tool.vercel]
+entrypoint="api.app:app"

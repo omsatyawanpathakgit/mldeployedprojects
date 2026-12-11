@@ -1,0 +1,7 @@
+Flask
+requests
+joblib
+scikit-learn
+nltk
+cloudpickle
+python-dotenv
