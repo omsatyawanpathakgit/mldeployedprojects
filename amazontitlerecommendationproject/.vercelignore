@@ -1,0 +1,13 @@
+.git
+.github
+.venv
+__pycache__
+.ipynb_checkpoints
+*.pyc
+*.pyo
+*.pdf
+*.ipynb
+COMPLETE*
+amazon_prime_titles.csv
+title_recommendation_system.pkl
+title_similarity.pkl
