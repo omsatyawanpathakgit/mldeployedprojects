@@ -8,7 +8,11 @@ dependencies =[
     "cloudpickle",
     "nltk",
     "python-dotenv",
+    "requests",
 ]
 
 [tool.vercel]
 entrypoint="api.app:app"
+
+[tool.vercel.scripts]
+build = "python download_model.py"
