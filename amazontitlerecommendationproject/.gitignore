@@ -2,3 +2,5 @@
 .env*
 __pycache__/
 *.pyc
+title_recommendation_system.pkl
+title_similarity.pkl
