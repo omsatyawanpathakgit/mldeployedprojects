@@ -1,6 +1,6 @@
 from flask import Flask, render_template, request, send_from_directory, url_for
 import cloudpickle
-from dotenv import load_dotenv
+
 from contextlib import redirect_stdout
 import os
 import io
@@ -9,7 +9,11 @@ import time
 from unittest.mock import patch
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-load_dotenv(os.path.join(BASE_DIR, ".env"))
+dotenv_path = os.path.join(BASE_DIR, ".env")
+if os.path.isfile(dotenv_path):
+    from dotenv import load_dotenv
+
+    load_dotenv(dotenv_path)
 
 TMDB_API_BASE_URL = os.environ.get(
     "TMDB_API_BASE_URL",
