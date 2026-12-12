@@ -1,0 +1,14 @@
+[project]
+name = "amazon-title-recommendation"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "Flask>=3.1,<4",
+    "pandas>=2.0,<3",
+    "numpy>=1.24,<3",
+    "scikit-learn>=1.3,<2",
+    "nltk>=3.8,<4",
+]
+
+[tool.vercel]
+entrypoint = "api.app:app"
