@@ -1,0 +1,9 @@
+.vercel
+.env
+.env.*
+__pycache__/
+*.pyc
+
+# Replaced by rebuilding the vector model from transformed_dataset_of_titles.pkl.
+title_similarity.pkl
+title_recommendation_system.pkl

@@ -1,0 +1,8 @@
+.env
+.env.*
+*.ipynb
+*.pdf
+*.csv
+title_similarity.pkl
+title_recommendation_system.pkl
+__pycache__/
