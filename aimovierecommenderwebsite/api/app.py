@@ -4,7 +4,7 @@ import pickle
 import os
 from sklearn.metrics.pairwise import cosine_similarity
 from sklearn.feature_extraction.text import CountVectorizer
-from groq import RateLimitError
+from groq import BadRequestError, RateLimitError
 from langchain_groq import ChatGroq
 from dotenv import load_dotenv
 
@@ -110,11 +110,29 @@ def recommend():
                 "every title exactly once.\n\n"
                 f"Titles: {json.dumps(predicted_titles, ensure_ascii=False)}"
             )
+            unique_titles = list(dict.fromkeys(predicted_titles))
             llm = ChatGroq(
                 model="openai/gpt-oss-20b",
                 temperature=0.7,
                 max_tokens=1200,
-                model_kwargs={"response_format": {"type": "json_object"}}
+                model_kwargs={
+                    "response_format": {
+                        "type": "json_schema",
+                        "json_schema": {
+                            "name": "title_summaries",
+                            "strict": True,
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    predicted_title: {"type": "string"}
+                                    for predicted_title in unique_titles
+                                },
+                                "required": unique_titles,
+                                "additionalProperties": False
+                            }
+                        }
+                    }
+                }
             )
 
             try:
@@ -142,6 +160,15 @@ def recommend():
                     title_not_found=False,
                     api_error="The AI summary service is temporarily rate-limited. Please wait briefly and try again."
                 ), 503
+            except BadRequestError:
+                app.logger.exception("Groq rejected the summary request.")
+                return render_template(
+                    'recommendations.html',
+                    predicted_titles=None,
+                    title=title,
+                    title_not_found=False,
+                    api_error="The AI summary service could not process this request. Please try again."
+                ), 502
             except (json.JSONDecodeError, TypeError, ValueError):
                 app.logger.exception("Groq returned an invalid summary response.")
                 return render_template(
