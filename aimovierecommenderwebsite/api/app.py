@@ -1,8 +1,10 @@
 from flask import Flask, render_template, request
+import json
 import pickle
 import os
 from sklearn.metrics.pairwise import cosine_similarity
 from sklearn.feature_extraction.text import CountVectorizer
+from groq import RateLimitError
 from langchain_groq import ChatGroq
 from dotenv import load_dotenv
 
@@ -96,22 +98,59 @@ def recommend():
                 key=lambda x: x[1]
             )[:10]
 
-            llm = ChatGroq(
-                model="openai/gpt-oss-20b",
-                temperature=0.7,
-                max_tokens=500
-            )
-
             predicted_titles = [
                 df_recommendation.iloc[i[0]]["title"]
                 for i in titles_list
             ]
 
-            for i in predicted_titles:
-                prompt = f"Summarize the story of this title (avaiable on Amazon Prime Video): {i}"
-                response = llm.invoke(prompt)
+            prompt = (
+                "Write a concise, factual story summary for each movie or TV title "
+                "in the supplied list. Return only a JSON object whose keys are the "
+                "exact title strings and whose values are the summaries. Include "
+                "every title exactly once.\n\n"
+                f"Titles: {json.dumps(predicted_titles, ensure_ascii=False)}"
+            )
+            llm = ChatGroq(
+                model="openai/gpt-oss-20b",
+                temperature=0.7,
+                max_tokens=1200,
+                model_kwargs={"response_format": {"type": "json_object"}}
+            )
 
-                cast_of_all_predicted_titles[i] = response.content
+            try:
+                response_content = llm.invoke(prompt).content
+                if not isinstance(response_content, str):
+                    raise TypeError("Expected the Groq response to be text.")
+
+                summaries = json.loads(response_content)
+                if not isinstance(summaries, dict):
+                    raise ValueError("Expected a JSON object of title summaries.")
+
+                for predicted_title in predicted_titles:
+                    summary = summaries.get(predicted_title)
+                    if not isinstance(summary, str) or not summary.strip():
+                        raise ValueError(
+                            f"Missing summary for title: {predicted_title}"
+                        )
+                    cast_of_all_predicted_titles[predicted_title] = summary.strip()
+            except RateLimitError:
+                app.logger.warning("Groq request rate limit reached.")
+                return render_template(
+                    'recommendations.html',
+                    predicted_titles=None,
+                    title=title,
+                    title_not_found=False,
+                    api_error="The AI summary service is temporarily rate-limited. Please wait briefly and try again."
+                ), 503
+            except (json.JSONDecodeError, TypeError, ValueError):
+                app.logger.exception("Groq returned an invalid summary response.")
+                return render_template(
+                    'recommendations.html',
+                    predicted_titles=None,
+                    title=title,
+                    title_not_found=False,
+                    api_error="The AI summary service returned an invalid response. Please try again."
+                ), 502
 
     return render_template(
         'recommendations.html',
